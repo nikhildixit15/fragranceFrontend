@@ -1,0 +1,785 @@
+/* ============================================================
+   SILLAGE PARFUM — Navbar CSS Module
+   Aesthetic: Dark luxury editorial with gold accents
+   ============================================================ */
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root[data-theme='dark'],
+:root {
+  --nav-bg: rgba(8, 6, 5, 0.96);
+  --nav-bg-scrolled: rgba(8, 6, 5, 0.99);
+  --nav-border: rgba(180, 145, 80, 0.15);
+  --nav-text: #e8dcc8;
+  --nav-text-muted: #9a8a72;
+  --nav-accent: #c9a84c;
+  --nav-accent-light: #e4c87a;
+  --nav-badge-bg: #c9a84c;
+  --nav-badge-text: #080605;
+  --nav-dropdown-bg: #0f0c09;
+  --nav-dropdown-border: rgba(180, 145, 80, 0.2);
+  --nav-hover-bg: rgba(201, 168, 76, 0.06);
+  --nav-mobile-bg: #0a0806;
+  --accent-bar-bg: #1a1410;
+  --accent-bar-text: #9a8a72;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-ui: 'Montserrat', 'Helvetica Neue', sans-serif;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(201, 168, 76, 0.1);
+}
+
+:root[data-theme='light'] {
+  --nav-bg: rgba(252, 249, 243, 0.96);
+  --nav-bg-scrolled: rgba(252, 249, 243, 0.99);
+  --nav-border: rgba(180, 145, 80, 0.2);
+  --nav-text: #2a1f0e;
+  --nav-text-muted: #7a6a52;
+  --nav-accent: #a07828;
+  --nav-accent-light: #c9a84c;
+  --nav-badge-bg: #a07828;
+  --nav-badge-text: #fff;
+  --nav-dropdown-bg: #fffbf4;
+  --nav-dropdown-border: rgba(180, 145, 80, 0.25);
+  --nav-hover-bg: rgba(160, 120, 40, 0.06);
+  --nav-mobile-bg: #fffbf4;
+  --accent-bar-bg: #f5ede0;
+  --accent-bar-text: #7a6a52;
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(201, 168, 76, 0.15);
+} 
+/* ─── Navbar Shell ───────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
+  font-family: var(--font-ui);
+}
+
+.navbar.scrolled {
+  background: var(--nav-bg-scrolled);
+  box-shadow: var(--shadow);
+  border-color: var(--nav-accent);
+  border-bottom-width: 0.5px;
+}
+
+/* ─── Accent Bar ─────────────────────────────────────────── */
+.accentBar {
+  background: var(--accent-bar-bg);
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bar-text);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.divider {
+  margin: 0 12px;
+  opacity: 0.4;
+}
+
+/* ─── Nav Inner ──────────────────────────────────────────── */
+.navInner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 72px;
+}
+
+/* ─── Logo ───────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-right: auto;
+  transition: opacity var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.logoMark {
+  width: 36px;
+  height: 36px;
+  color: var(--nav-accent);
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--nav-text);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  font-style: italic;
+}
+
+.logoTagline {
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nav-accent);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ─── Nav Links ──────────────────────────────────────────── */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition);
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  border-radius: 2px;
+}
+
+.navLink:hover,
+.navLink.dropdownActive {
+  color: var(--nav-text);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 2px;
+}
+
+.navLink.active {
+  color: var(--nav-accent);
+}
+
+.linkUnderline {
+  position: absolute;
+  bottom: 4px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--nav-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.navLink:hover .linkUnderline,
+.navLink.active .linkUnderline,
+.navLink.dropdownActive .linkUnderline {
+  transform: scaleX(1);
+}
+
+/* ─── Chevron ────────────────────────────────────────────── */
+.chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--transition);
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+/* ─── Dropdown ───────────────────────────────────────────── */
+.dropdownWrapper {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 180px;
+  background: var(--nav-dropdown-bg);
+  border: 1px solid var(--nav-dropdown-border);
+  border-radius: 2px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  animation: dropdownIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.dropdownRight {
+  left: auto;
+  right: 0;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownInner {
+  padding: 8px 0;
+}
+
+.dropdownHeader {
+  padding: 10px 20px 6px;
+  border-bottom: 1px solid var(--nav-dropdown-border);
+  margin-bottom: 4px;
+}
+
+.dropdownGreeting {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--nav-accent);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 20px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover-bg);
+}
+
+.dropdownItem:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: -2px;
+}
+
+.dropdownItemDanger {
+  color: #c9706a;
+}
+
+.dropdownItemDanger:hover {
+  color: #e08882;
+  background: rgba(201, 112, 106, 0.08);
+}
+
+.dropdownDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--nav-accent);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.dropdownItem:hover .dropdownDot {
+  opacity: 1;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: var(--nav-dropdown-border);
+  margin: 6px 0;
+}
+
+/* ─── Controls (right side) ──────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 24px;
+}
+
+/* ─── Search ─────────────────────────────────────────────── */
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  overflow: hidden;
+  transition: border-color var(--transition), background var(--transition), width var(--transition);
+  width: 34px;
+}
+
+.searchForm.searchExpanded {
+  border-color: var(--nav-dropdown-border);
+  background: var(--nav-hover-bg);
+  width: 200px;
+}
+
+.searchIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nav-text-muted);
+  transition: color var(--transition);
+  padding: 0;
+}
+
+.searchIcon:hover,
+.searchForm.searchExpanded .searchIcon {
+  color: var(--nav-accent);
+}
+
+.searchIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.searchInput {
+  width: 0;
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--nav-text);
+  font-family: var(--font-ui);
+  padding: 0;
+  transition: width var(--transition);
+}
+
+.searchForm.searchExpanded .searchInput {
+  width: 100%;
+  padding-right: 12px;
+}
+
+.searchInput::placeholder {
+  color: var(--nav-text-muted);
+}
+
+/* ─── Icon Buttons ───────────────────────────────────────── */
+.iconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nav-text-muted);
+  border-radius: 2px;
+  transition: color var(--transition), background var(--transition);
+  text-decoration: none;
+}
+
+.iconBtn:hover {
+  color: var(--nav-text);
+  background: var(--nav-hover-bg);
+}
+
+.iconBtn:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 2px;
+}
+
+.iconBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ─── Badge ──────────────────────────────────────────────── */
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  background: var(--nav-badge-bg);
+  color: var(--nav-badge-text);
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-ui);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  line-height: 1;
+  animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badgePop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+/* ─── Avatar ─────────────────────────────────────────────── */
+.avatarCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--nav-accent);
+  color: var(--nav-badge-text);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+}
+
+/* ─── Hamburger ──────────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 6px;
+  border-radius: 2px;
+  transition: background var(--transition);
+}
+
+.hamburger:hover {
+  background: var(--nav-hover-bg);
+}
+
+.hamburger:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 2px;
+}
+
+.hamburger span {
+  display: block;
+  height: 1px;
+  background: var(--nav-text);
+  transition: transform var(--transition), opacity var(--transition), width var(--transition);
+  border-radius: 1px;
+}
+
+.hamburger span:nth-child(1) { width: 22px; }
+.hamburger span:nth-child(2) { width: 16px; }
+.hamburger span:nth-child(3) { width: 20px; }
+
+.hamburger:hover span { width: 22px !important; background: var(--nav-accent); }
+
+.hamburgerActive span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  width: 22px;
+}
+
+.hamburgerActive span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburgerActive span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  width: 22px;
+}
+
+/* ─── Mobile Menu ────────────────────────────────────────── */
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  background: var(--nav-mobile-bg);
+  border-top: 1px solid var(--nav-dropdown-border);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobileMenuVisible {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.mobileSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--nav-dropdown-border);
+}
+
+.mobileSearchIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--nav-text-muted);
+}
+
+.mobileSearchInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--nav-text);
+  font-family: var(--font-ui);
+  letter-spacing: 0.05em;
+}
+
+.mobileSearchInput::placeholder {
+  color: var(--nav-text-muted);
+}
+
+.mobileNavList {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.mobileNavLink {
+  display: block;
+  padding: 14px 24px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: color var(--transition), background var(--transition);
+  border-left: 2px solid transparent;
+}
+
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
+  color: var(--nav-accent);
+  border-left-color: var(--nav-accent);
+  background: var(--nav-hover-bg);
+  outline: none;
+}
+
+.mobileActive {
+  color: var(--nav-accent);
+  border-left-color: var(--nav-accent);
+}
+
+.mobileCategoryTitle {
+  padding: 10px 24px 6px;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nav-accent);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  border-top: 1px solid var(--nav-dropdown-border);
+  margin-top: 4px;
+}
+
+.mobileCategoryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobileCategoryLink {
+  display: block;
+  padding: 10px 24px 10px 36px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+  font-family: var(--font-ui);
+}
+
+.mobileCategoryLink:hover {
+  color: var(--nav-accent);
+}
+
+.mobileAccountSection {
+  border-top: 1px solid var(--nav-dropdown-border);
+  padding: 16px 0;
+}
+
+.mobileAuthBtns {
+  display: flex;
+  gap: 12px;
+  padding: 8px 24px;
+}
+
+.mobileLoginBtn,
+.mobileRegisterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+.mobileLoginBtn {
+  color: var(--nav-text);
+  border: 1px solid var(--nav-dropdown-border);
+}
+
+.mobileLoginBtn:hover {
+  border-color: var(--nav-accent);
+  color: var(--nav-accent);
+}
+
+.mobileRegisterBtn {
+  background: var(--nav-accent);
+  color: var(--nav-badge-text);
+  border: 1px solid var(--nav-accent);
+}
+
+.mobileRegisterBtn:hover {
+  background: var(--nav-accent-light);
+  border-color: var(--nav-accent-light);
+}
+
+.mobileLogout {
+  color: #c9706a !important;
+}
+
+.mobileThemeToggle {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--nav-dropdown-border);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: color var(--transition);
+}
+
+.mobileThemeToggle:hover {
+  color: var(--nav-accent);
+}
+
+/* ─── Overlay ────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  backdrop-filter: blur(2px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .navLinks {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
+
+  .searchForm {
+    width: 38px;
+  }
+
+  .searchForm.searchExpanded {
+    width: 160px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navInner {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .logoTagline {
+    display: none;
+  }
+
+  .accentBar {
+    display: none;
+  }
+
+  .searchForm.searchExpanded {
+    width: 120px;
+  }
+}

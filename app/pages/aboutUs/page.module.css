@@ -1,0 +1,161 @@
+/* Layout & Base */
+.pageWrapper {
+  background-color: #FAF9F6;
+  color: #1a1a1a;
+  min-height: 100vh;
+  font-family: 'serif'; /* Ideally Playfair Display */
+  line-height: 1.6;
+}
+
+.mainContent {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f2eee9;
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.heroSubtitle {
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Story Section */
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 8rem;
+}
+
+.sectionHeading {
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.storyImage {
+  background-color: #e5e5e5;
+  height: 500px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Quote Section */
+.quoteContainer {
+  text-align: center;
+  margin: 10rem 0;
+  padding: 0 10%;
+}
+
+.mainQuote {
+  font-size: 2rem;
+  font-style: italic;
+  color: #333;
+  font-weight: 300;
+}
+
+/* Craftsmanship Grid */
+.craftGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  padding: 5rem 0;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 8rem;
+}
+
+.craftItem h3 {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.craftItem p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Ethics/Sustainability Section */
+.ethicsBox {
+  background-color: #ffffff;
+  padding: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 8rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+/* Founder Section */
+.founderMessage {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 10rem auto;
+}
+
+.founderNoteLabel {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: 2rem;
+  color: #888;
+}
+
+.signature {
+  display: block;
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.footerTagline {
+  text-transform: uppercase;
+  letter-spacing: 0.6em;
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .storyGrid, .craftGrid, .ethicsBox {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    padding: 2rem;
+  }
+}

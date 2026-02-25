@@ -1,0 +1,112 @@
+.pageWrapper {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.8;
+}
+
+.heroHeader {
+  background-color: #FAF9F6;
+  padding: 100px 20px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.title {
+  font-family: 'serif';
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #666;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.policySection {
+  margin-bottom: 60px;
+}
+
+.policyHeading {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.policyHeading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eee;
+  margin-left: 20px;
+}
+
+.highlightBox {
+  border: 1px solid #1a1a1a;
+  padding: 40px;
+  margin: 40px 0;
+  text-align: center;
+  background-color: #fff;
+}
+
+.importantText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.supportCard {
+  background-color: #FAF9F6;
+  padding: 40px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.emailLink {
+  color: #1a1a1a;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid #1a1a1a;
+  font-size: 1.1rem;
+  transition: opacity 0.3s;
+}
+
+.emailLink:hover {
+  opacity: 0.6;
+}
+
+.list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.listItem {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.listItem::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #1a1a1a;
+}

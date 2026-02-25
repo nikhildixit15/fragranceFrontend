@@ -1,0 +1,873 @@
+ 
+/* ─── Design Tokens ──────────────────────────────────────── */
+.footer {
+  --f-bg-deep:        #050403;
+  --f-bg-surface:     #0c0a07;
+  --f-bg-card:        #110e09;
+  --f-bg-hover:       rgba(201, 168, 76, 0.05);
+  --f-gold:           #ebb216;
+  --f-gold-light:     #e0ab17;
+  --f-gold-dim:       rgba(201, 168, 76, 0.3);
+  --f-gold-glow:      rgba(201, 168, 76, 0.08);
+  --f-text-primary:   #ede3d0;
+  --f-text-secondary: #c7c2ba;
+  --f-text-muted:     #ad8a4c;
+  --f-border:         rgba(180, 145, 80, 0.12);
+  --f-border-strong:  rgba(180, 145, 80, 0.25);
+  --f-white:          #ffffff;
+  --f-danger:         #c07070;
+
+  --font-display:     'Playfair Display', 'Georgia', serif;
+  --font-serif:       'Cormorant Garamond', 'Times New Roman', serif;
+  --font-ui:          'Montserrat', 'Helvetica Neue', sans-serif;
+
+  --ease-luxury:      cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:       0.28s var(--ease-luxury);
+  --transition-fast:  0.18s var(--ease-luxury);
+
+  --radius-sm:        2px;
+  --radius:           3px;
+
+  background: var(--f-bg-deep);
+  color: var(--f-text-secondary);
+  font-family: var(--font-ui);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Geometric Background Ornament ─────────────────────── */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Newsletter Strip ───────────────────────────────────── */
+.newsletterStrip {
+  position: relative;
+  z-index: 1;
+  background: var(--f-bg-surface);
+  border-top: 1px solid var(--f-border-strong);
+  border-bottom: 1px solid var(--f-border);
+  padding: 56px 0;
+}
+
+.newsletterInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.newsletterLabel {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.newsletterHeading {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--f-text-primary);
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.newsletterSub {
+  font-size: 12px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+}
+
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inputWrapper {
+  display: flex;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color var(--transition);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--f-gold-dim);
+  box-shadow: 0 0 0 3px var(--f-gold-glow);
+}
+
+.inputWrapper.inputError {
+  border-color: var(--f-danger);
+}
+
+.emailInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 14px 20px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--f-text-primary);
+  font-family: var(--font-ui);
+}
+
+.emailInput::placeholder {
+  color: var(--f-text-muted);
+}
+
+.subscribeBtn {
+  padding: 14px 28px;
+  background: var(--f-gold);
+  color: #060402;
+  border: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: background var(--transition), transform var(--transition-fast);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subscribeBtn:hover:not(:disabled) {
+  background: var(--f-gold-light);
+}
+
+.subscribeBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.subscribeBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.subscribeBtn:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 2px;
+}
+
+.spinnerIcon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(6, 4, 2, 0.3);
+  border-top-color: #060402;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorMsg {
+  font-size: 10px;
+  color: var(--f-danger);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.successMsg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid var(--f-gold-dim);
+  border-radius: var(--radius-sm);
+  animation: fadeSlideIn 0.4s var(--ease-luxury);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.successIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--f-gold);
+  flex-shrink: 0;
+}
+
+.successText {
+  font-size: 12px;
+  color: var(--f-text-primary);
+  letter-spacing: 0.06em;
+}
+
+.successText strong {
+  display: block;
+  color: var(--f-gold);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.privacyNote {
+  font-size: 10px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ─── Main Footer Grid ───────────────────────────────────── */
+.footerMain {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 72px 40px 56px;
+  display: grid;
+  grid-template-columns: 280px repeat(3, 1fr) 240px;
+  gap: 48px 40px;
+}
+
+/* ─── Brand Section ──────────────────────────────────────── */
+.brandSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  width: fit-content;
+  transition: opacity var(--transition);
+}
+
+.brandLogo:hover { opacity: 0.8; }
+
+.brandLogo:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  color: var(--f-gold);
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--f-text-primary);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.logoSub {
+  font-size: 7.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.brandDesc {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--f-text-secondary);
+  font-weight: 300;
+}
+
+.trustBadges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--f-text-muted);
+}
+
+.trustIcon {
+  width: 14px;
+  height: 14px;
+  color: var(--f-gold);
+  flex-shrink: 0;
+}
+
+/* ─── Link Columns ───────────────────────────────────────── */
+.linkColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.columnTitle {
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+  font-weight: 600;
+   position: relative;
+  padding-bottom: 14px;
+}
+
+.columnTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 1px;
+  background: var(--f-gold);
+  opacity: 0.5;
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.linkItem a,
+.linkItem button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  color: var(--f-text-secondary);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: color var(--transition), gap var(--transition-fast);
+  position: relative;
+}
+
+.linkItem a::before,
+.linkItem button::before {
+  content: '';
+  width: 0;
+  height: 1px;
+  background: var(--f-gold);
+  transition: width var(--transition);
+  flex-shrink: 0;
+}
+
+.linkItem a:hover,
+.linkItem button:hover {
+  color: var(--f-gold-light);
+  gap: 10px;
+}
+
+.linkItem a:hover::before,
+.linkItem button:hover::before {
+  width: 14px;
+}
+
+.linkItem a:focus-visible,
+.linkItem button:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Contact Section ────────────────────────────────────── */
+.contactSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.contactItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.contactIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--f-gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contactLabel {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--f-text-muted);
+  font-weight: 500;
+}
+
+.contactValue {
+  font-size: 12px;
+  color: var(--f-text-primary);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a.contactValue:hover {
+  color: var(--f-gold-light);
+}
+
+.contactValue:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 2px;
+}
+
+.hoursNote {
+  font-size: 10px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+/* ─── Social Links ───────────────────────────────────────── */
+.socialTitle {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.socialBtn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--f-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition-fast);
+  background: transparent;
+}
+
+.socialBtn:hover {
+  color: var(--f-gold);
+  border-color: var(--f-gold-dim);
+  background: var(--f-gold-glow);
+  transform: translateY(-2px);
+}
+
+.socialBtn:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 2px;
+}
+
+.socialBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ─── Divider ────────────────────────────────────────────── */
+.footerDivider {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.dividerLine {
+  border: none;
+  border-top: 1px solid var(--f-border);
+  margin: 0;
+  position: relative;
+}
+
+.dividerLine::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: var(--f-gold-dim);
+}
+
+/* ─── Payment Section ────────────────────────────────────── */
+.paymentSection {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.paymentLabel {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--f-text-muted);
+  font-weight: 500;
+}
+
+.paymentMethods {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.paymentCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--f-bg-card);
+  border: 1px solid var(--f-border);
+  border-radius: var(--radius-sm);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--f-text-secondary);
+  transition: border-color var(--transition), color var(--transition);
+  min-width: 52px;
+  text-align: center;
+}
+
+.paymentCard:hover {
+  border-color: var(--f-gold-dim);
+  color: var(--f-gold);
+}
+
+.paymentCard.visaCard { color: #1a73e8; }
+.paymentCard.mastercardCard { color: #eb5424; }
+.paymentCard.upiCard { color: #5c2d91; }
+.paymentCard.paypalCard { color: #003087; }
+
+.secureMsg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.secureMsg svg {
+  width: 13px;
+  height: 13px;
+  color: var(--f-gold);
+}
+
+/* ─── Bottom Bar ─────────────────────────────────────────── */
+.bottomBar {
+  position: relative;
+  z-index: 1;
+  background: var(--f-bg-surface);
+  border-top: 1px solid var(--f-border);
+}
+
+.bottomBarInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.copyright {
+  font-size: 10.5px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.copyright span {
+  color: var(--f-text-secondary);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bottomLink {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--f-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.bottomLink:hover {
+  color: var(--f-gold);
+}
+
+.bottomLink:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.bottomDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--f-text-muted);
+  opacity: 0.4;
+}
+
+.craftedBy {
+  font-size: 10px;
+  color: var(--f-text-muted);
+  letter-spacing: 0.06em;
+}
+
+.craftedBy strong {
+  color: var(--f-gold);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 11px;
+}
+
+/* ─── Mobile Accordion ───────────────────────────────────── */
+.accordionHeader {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  color: inherit;
+  font-family: inherit;
+}
+
+.accordionChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--f-gold);
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.accordionChevron.accordionOpen {
+  transform: rotate(180deg);
+}
+
+.accordionContent {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s var(--ease-luxury);
+}
+
+.accordionContent.accordionExpanded {
+  max-height: 500px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .footerMain {
+    grid-template-columns: 240px repeat(3, 1fr);
+    gap: 40px 32px;
+  }
+
+  .contactSection {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .newsletterInner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .footerMain {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+    padding: 48px 28px 40px;
+  }
+
+  .brandSection {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
+  }
+
+  .trustBadges {
+    align-items: center;
+  }
+
+  .contactSection {
+    grid-column: 1 / -1;
+  }
+
+  .paymentSection {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px;
+  }
+
+  .bottomBarInner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 28px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .newsletterStrip { padding: 40px 0; }
+
+  .newsletterInner { padding: 0 20px; }
+
+  .footerMain {
+    grid-template-columns: 1fr;
+    padding: 40px 20px 32px;
+    gap: 0;
+  }
+
+  .brandSection {
+    margin-bottom: 32px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Mobile accordion columns */
+  .accordionHeader {
+    display: flex;
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
+
+  /* Hide the ::after underline on mobile — accordion header shows it */
+  .accordionHeader .columnTitle::after {
+    display: none;
+  }
+
+  .accordionHeader .columnTitle {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .linkColumn {
+    border-top: 1px solid var(--f-border);
+    padding-top: 20px;
+    margin-bottom: 0;
+  }
+
+  .accordionContent {
+    display: block;
+  }
+
+  .accordionContent .linkList {
+    padding-bottom: 16px;
+  }
+
+  .contactSection {
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--f-border);
+    padding-top: 20px;
+  }
+
+  .paymentSection {
+    padding: 24px 20px;
+  }
+
+  .bottomBarInner {
+    padding: 16px 20px;
+  }
+
+  .bottomLinks {
+    gap: 14px;
+  }
+
+  .footerDivider {
+    padding: 0 20px;
+  }
+}

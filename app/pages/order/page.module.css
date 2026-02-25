@@ -1,0 +1,96 @@
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #334155;
+}
+
+.checkoutGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #f1f5f9;
+}
+
+.sticky {
+  position: sticky;
+  top: 20px;
+}
+
+ 
+
+/* Form Styles */
+.inputGroup, .inputGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.inputGrid input {
+  flex: 1 1 calc(50% - 1rem);
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.fullWidth {
+  flex: 1 1 100% !important;
+}
+
+/* Item List */
+.item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.itemInfo { flex: 1; }
+.itemInfo h4 { margin: 0; font-size: 0.95rem; }
+.qtyControls { display: flex; align-items: center; gap: 0.5rem; margin-top: 5px; }
+.qtyControls button { width: 24px; height: 24px; cursor: pointer; border: 1px solid #ddd; background: white; border-radius: 4px; }
+
+/* Pricing */
+.priceDetails { margin-top: 1.5rem; }
+.row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.95rem; }
+.total { font-weight: bold; font-size: 1.2rem; color: #0f172a; margin-top: 1rem; }
+
+.placeOrderBtn {
+  width: 100%;
+  padding: 1rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.placeOrderBtn:disabled { background: #94a3b8; cursor: not-allowed; }
+.errorMsg { color: #dc2626; font-size: 0.85rem; margin-top: 1rem; }
+
+.radioGroup { display: flex; flex-direction: column; gap: 0.75rem; }
+.radioLabel { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .checkoutGrid { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+}
